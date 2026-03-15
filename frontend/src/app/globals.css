@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #4F46E5;
+  --color-primary-hover: #4338CA;
+  
+  --color-success-bg: #D1FAE5;
+  --color-success-text: #065F46;
+  
+  --color-warning-bg: #FEF3C7;
+  --color-warning-text: #92400E;
+  
+  --color-danger-bg: #FEE2E2;
+  --color-danger-text: #991B1B;
+}
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900 font-sans antialiased;
+  }
+}
