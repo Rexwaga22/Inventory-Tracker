@@ -1,7 +1,7 @@
 import { InventoryItem, PaginatedResponse, StockChangeType, StockTransaction } from '../types';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/api/v1';
-const IS_DEMO_MODE = true; // Force demo mode for immediate viewing
+const IS_DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === 'true'; // Controlled by env var for switchable modes
 
 const mockItems: InventoryItem[] = [
   { id: '1', name: 'Wireless Mouse', sku: 'WM-01', category: 'Electronics', stockQuantity: 45, reorderThreshold: 20, unitPrice: 29.99, status: 'Healthy', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() },

@@ -1,8 +1,8 @@
 You are part of a multi-agent software development team tasked with building an Inventory Tracker Application.
 
 Before executing your task, you MUST read and understand:
-1. The provided Product Requirements Document (PRD)
-2. The Design Inspiration Document
+1. The provided Product Requirements Document (PRD)@inventory_tracker_prd.docx
+2. The Design Inspiration Document@stitch_inventory_tracker_prd
 3. This Master Prompt
 
 You must strictly follow the constraints below.
