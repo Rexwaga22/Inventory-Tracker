@@ -47,7 +47,7 @@ export const inventoryService = {
   // Get all inventory items with optional filtering and pagination
   getItems: async (page = 1, limit = 50, search?: string, category?: string, status?: string): Promise<PaginatedResponse<InventoryItem>> => {
     try {
-      if (IS_DEMO_MODE) return this.fallbackGetItems(page, limit, search, category, status);
+      if (IS_DEMO_MODE) return inventoryService.fallbackGetItems(page, limit, search, category, status);
       const params = new URLSearchParams({ page: page.toString(), limit: limit.toString() });
       if (search) params.append('search', search);
       if (category && category !== 'All') params.append('category', category);
@@ -89,8 +89,9 @@ export const inventoryService = {
     try {
       return await fetchWithHandleResponse<InventoryItem>(`/inventory/${id}`);
     } catch (e) {
-      const items = JSON.parse(localStorage.getItem('demo_inventory') || '[]');
-      return items.find((i: any) => i.id === id);
+      const saved = localStorage.getItem('demo_inventory');
+      const items = JSON.parse(saved || '[]');
+      return items.find((i: InventoryItem) => i.id === id);
     }
   },
 
@@ -126,8 +127,9 @@ export const inventoryService = {
         body: JSON.stringify({ changeType, quantity, reason }),
       });
     } catch (e) {
-      const items = JSON.parse(localStorage.getItem('demo_inventory') || '[]');
-      const itemIndex = items.findIndex((i: any) => i.id === id);
+      const saved = localStorage.getItem('demo_inventory');
+      const items = JSON.parse(saved || '[]');
+      const itemIndex = items.findIndex((i: InventoryItem) => i.id === id);
       if (itemIndex > -1) {
         const item = items[itemIndex];
         const newQty = changeType === 'INCREASE' ? item.stockQuantity + quantity : item.stockQuantity - quantity;
