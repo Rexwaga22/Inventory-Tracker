@@ -16,7 +16,7 @@ app.use(express.json());
 app.use('/api/v1/inventory', inventoryRoutes);
 
 // Health check
-app.get('/health', (req, res) => {
+app.get('/health', (req: express.Request, res: express.Response) => {
   res.json({ status: 'OK', timestamp: new Date().toISOString() });
 });
 
